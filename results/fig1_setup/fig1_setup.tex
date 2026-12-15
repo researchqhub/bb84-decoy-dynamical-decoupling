@@ -1,0 +1,89 @@
+% BB84 -- effective receiver model, standalone vector figure.
+% Compile with pdflatex. All coordinates are in cm; no external assets.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{alicebg}{HTML}{EDF3FF}
+\definecolor{bobbg}{HTML}{E8F8F6}
+\definecolor{beam}{HTML}{154C91}
+\definecolor{control}{HTML}{009E73} % CPMG-4 throughout the paper
+\definecolor{ink}{HTML}{303030}
+\definecolor{aliceedge}{HTML}{8AA9D1}
+\definecolor{bobedge}{HTML}{78B8AE}
+\tikzset{beamline/.style={draw=beam,line width=1.05pt},
+opt/.style={draw=ink,line width=.7pt,fill=white,rounded corners=1.3pt},
+head/.style={font=\fontsize{12}{13}\selectfont\bfseries},
+lbl/.style={align=center,font=\fontsize{9}{10.7}\selectfont},
+smalllbl/.style={align=center,font=\fontsize{8.5}{10}\selectfont},
+stage/.style={circle,draw=ink,fill=white,line width=.55pt,inner sep=0pt,minimum size=3.8mm,font=\fontsize{8.5}{9}\selectfont},every node/.append style={text=black},>=Latex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{10.7}\selectfont,text=black]
+% 1. Trust domains. Bob has a dedicated header above the control inset.
+\filldraw[fill=alicebg,draw=aliceedge,rounded corners=3pt,line width=.75pt] (.06,1.25) rectangle (4.55,6.35);
+\filldraw[fill=bobbg,draw=bobedge,rounded corners=3pt,line width=.75pt] (7.02,1.25) rectangle (15.02,6.35);
+\node[head] at (2.305,6.02) {Alice};
+\node[head,anchor=west] at (7.30,6.02) {Bob};
+\node[lbl,anchor=east] at (14.76,6.02) {Trusted effective receiver};
+\node[lbl] at (2.305,4.52) {Phase-randomized weak\\coherent pulses};
+% 2. Optical channel and source components, aligned on y=2.73.
+\draw[beamline] (1.16,2.73)--(13.35,2.73);
+\draw[beamline] (11.94,2.73)--(11.94,2.01);
+\draw[opt,fill=black!16] (.32,2.50) rectangle (1.03,2.96);
+\draw[draw=ink,fill=black!42,line width=.6pt] (1.03,2.64) rectangle (1.16,2.82);
+\node[lbl] at (.675,2.09) {Laser};
+\node[opt,minimum width=8mm,minimum height=7mm] at (1.94,2.73) {IM};
+\node[lbl] at (1.94,2.09) {$\mu,\nu,0$};
+\node[opt,minimum width=12.4mm,minimum height=7.3mm] at (3.48,2.73) {};
+\foreach \x/\ang in {3.04/90,3.33/0,3.62/45,3.91/-45}{\draw[ink,line width=.65pt,-{Latex[length=1mm]}] ($(\x,2.73)+(\ang:-.14)$)--($(\x,2.73)+(\ang:.14)$);}
+\node[lbl] at (3.48,1.91) {BB84 state\\$Z$ or $X$};
+\node[stage] at (1.43,3.30) {1};
+% 3. Eve is a trust-domain annotation, not a simulated physical attack.
+\draw[ink,fill=white,line width=.75pt] (5.78,2.73) circle (.46);
+\foreach \r in {.37,.29,.21}{\draw[ink!75,line width=.6pt] (5.78,2.73) circle (\r);}
+\node[lbl] at (5.78,1.91) {Optical fiber\\length $L$};
+\node[stage] at (6.39,3.30) {2};
+\node[draw=ink!75,dashed,rounded corners=2pt,fill=black!2,lbl,inner sep=5pt,text width=1.64cm] (eve) at (5.78,4.92) {\textbf{Eve}\\Untrusted\\channel};
+\draw[ink!70,dashed,-{Latex[length=1.5mm]},line width=.7pt] (eve.south)--(5.78,3.23);
+% 4. Schematic memory symbol; write/read are ideal in the effective model.
+\draw[bobbg,line width=7pt] (8.26,2.73)--(8.84,2.73);
+\draw[ink,line width=1.05pt] (8.27,2.44) to[bend left=22] (8.27,3.02);
+\draw[ink,line width=1.05pt] (8.83,3.02) to[bend left=22] (8.83,2.44);
+\draw[beam,densely dotted,line width=.7pt] (8.32,2.73)--(8.78,2.73);
+\filldraw[fill=orange!75!brown,draw=black!65,line width=.45pt] (8.55,2.73) circle (.10);
+\node[stage] at (7.56,3.30) {3};
+\node[lbl] at (8.55,1.91) {Quantum memory\\storage time $\tau$};
+% 5. Effective basis measurement. Optical icons are illustrative.
+\node[opt,minimum width=11.6mm,minimum height=7.7mm,lbl] at (10.34,2.73) {Basis\\$Z/X$};
+\draw[fill=white,draw=ink,line width=.7pt] (11.67,2.46) rectangle (12.21,3.00);
+\draw[ink,line width=.65pt] (11.67,3.00)--(12.21,2.46);
+\draw[beamline] (11.67,2.73)--(12.21,2.73) (11.94,2.73)--(11.94,2.46);
+\node[lbl,anchor=south] at (11.94,3.04) {PBS};
+\draw[ink,fill=black!18,line width=.7pt] (13.35,2.53)--(13.58,2.53) arc[start angle=-90,end angle=90,radius=.20]--(13.35,2.93)--cycle;
+\node[lbl,anchor=west] at (13.85,2.73) {$D_0$: 0};
+\draw[ink,fill=black!18,line width=.7pt] (11.74,2.01)--(11.74,1.82) arc[start angle=180,end angle=360,radius=.20]--(12.14,2.01)--cycle;
+\node[lbl,anchor=west] at (12.22,1.82) {$D_1$: 1};
+\node[stage] at (14.50,3.30) {4};
+\node[smalllbl] at (14.05,1.86) {No click:\\no raw bit};
+% 6. Compact DD inset: title, pulse labels, timeline, and time labels
+% occupy separate vertical bands. The ideal-pulse assumption is in the caption.
+\filldraw[fill=white,draw=control,rounded corners=2pt,line width=.7pt] (7.43,3.82) rectangle (14.03,5.58);
+\node[font=\fontsize{10}{11}\selectfont\bfseries,text=control!85!black] at (10.73,5.30) {Optional DD: CPMG-4};
+% The pulse times lie on [0,tau]; the arrow extends beyond tau.
+\draw[ink,line width=.75pt,-{Latex[length=1.7mm]}] (7.88,4.34)--(13.60,4.34);
+\foreach \j/\f in {1/1,2/3,3/5,4/7}{
+ \pgfmathsetmacro{\xx}{7.88+5.40*(\j-.5)/4}
+ \draw[control,line width=1.35pt] (\xx,4.34)--(\xx,4.65);
+ \node[text=control!85!black,anchor=south,inner sep=1pt] at (\xx,4.65) {$\pi$};
+ \node[smalllbl,anchor=north,inner sep=1.5pt] at (\xx,4.30) {$\ifnum\f=1\relax\tau/8\else\f\tau/8\fi$};
+}
+\node[smalllbl,anchor=north,inner sep=1.5pt] at (7.88,4.30) {$0$};
+\node[smalllbl,anchor=north,inner sep=1.5pt] at (13.28,4.30) {$\tau$};
+% Connector denotes association with memory, not a particular pulse.
+\draw[ink!65,densely dotted,line width=.75pt] (8.55,3.04)--(8.55,3.82);
+% 7. Authenticated public communication, distinct from the quantum path.
+\draw[ink!75,dashed,line width=.75pt,{Latex[length=1.7mm]}-{Latex[length=1.7mm]}] (2.30,1.25)--(2.30,.77)--(11.02,.77)--(11.02,1.25);
+\node[lbl,fill=white,inner sep=3pt] at (6.66,.77) {Authenticated public classical channel};
+\node[lbl] at (7.54,.23) {Sifting and decoy estimation\quad\textbar\quad Inverse design (offline)};
+\end{tikzpicture}
+\end{document}

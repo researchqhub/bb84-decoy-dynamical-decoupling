@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\input{dd_style.tex}
+\newcommand{\legenditem}[2]{%
+  \tikz[baseline=-.55ex]{%
+    \draw[line width=.35pt,black] (0,-.145) rectangle (.88,.145);
+    \draw[#1] (.07,0)--(.81,0);
+  }\hspace{3pt}#2%
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=0.90cm},
+ scale only axis,width=6.02cm,height=4.65cm,
+ xmode=log,log basis x=10,xmin=0.01,xmax=100,
+ ymin=0,ymax=7,ytick={0,2,4,6},
+ xtick={0.01,0.1,1,10,100},
+ minor xtick={0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,2,3,4,5,6,7,8,9,20,30,40,50,60,70,80,90},
+ axis lines=box,axis line style={black,line width=.5pt},
+ tick align=inside,tick style={black,line width=.45pt},
+ major tick length=3.0pt,minor tick length=1.6pt,
+ tick label style={font=\fontsize{9}{11}\selectfont,text=black},
+ label style={font=\fontsize{9.5}{11}\selectfont,text=black},
+ title style={font=\fontsize{9.5}{12}\selectfont,align=center,text=black,yshift=1pt},
+ clip=true,
+ ]
+\nextgroupplot[
+ title={(a) Fixed free dephasing\\[-1pt]$\chi_0(\tau)=0.1$},
+ ylabel={\shortstack{Residual memory phase-error\\probability (\%)}},
+ ]
+\addplot[dd/free] table[x=tau_c_over_tau,y=fixed_free_0,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/hahn] table[x=tau_c_over_tau,y=fixed_free_1,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/two] table[x=tau_c_over_tau,y=fixed_free_2,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/four] table[x=tau_c_over_tau,y=fixed_free_4,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/eight] table[x=tau_c_over_tau,y=fixed_free_8,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[black!55,densely dashed,line width=.5pt,forget plot] coordinates {(1,0) (1,7)};
+\nextgroupplot[title={(b) Fixed OU noise amplitude\\[-1pt]$\sigma_\beta=\sigma_{\beta,\mathrm{ref}}$},yticklabels={}]
+\addplot[dd/free] table[x=tau_c_over_tau,y=fixed_amp_0,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/hahn] table[x=tau_c_over_tau,y=fixed_amp_1,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/two] table[x=tau_c_over_tau,y=fixed_amp_2,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/four] table[x=tau_c_over_tau,y=fixed_amp_4,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[dd/eight] table[x=tau_c_over_tau,y=fixed_amp_8,col sep=comma]{data/figure1_phase_data.csv};
+\addplot[black!55,densely dashed,line width=.5pt,forget plot] coordinates {(1,0) (1,7)};
+\end{groupplot}
+\coordinate (mid) at ($(group c1r1.south west)!0.5!(group c2r1.south east)$);
+\node[anchor=north,font=\fontsize{9.5}{11}\selectfont,text=black] at ($(mid)+(0,-0.57cm)$) {Normalized correlation time, $\tau_c/\tau$};
+\node[anchor=north,inner sep=0pt,font=\fontsize{9}{11}\selectfont,text=black] at ($(mid)+(0,-1.25cm)$) {%
+  \legenditem{dd/free}{No DD}\hspace{7pt}%
+  \legenditem{dd/hahn}{Hahn echo}\hspace{7pt}%
+  \legenditem{dd/two}{CPMG-2}\hspace{7pt}%
+  \legenditem{dd/four}{CPMG-4}\hspace{7pt}%
+  \legenditem{dd/eight}{CPMG-8}%
+};
+\end{tikzpicture}
+\end{document}
