@@ -1,0 +1,23 @@
+\definecolor{ddFree}{HTML}{252525}
+\definecolor{ddHahn}{HTML}{E44935}
+\definecolor{ddTwo}{HTML}{8145B8}
+\definecolor{ddFour}{HTML}{007EBB}
+\definecolor{ddEight}{HTML}{599C24}
+\tikzset{
+ dd/base/.style={line width=1.05pt,line cap=butt},
+ dd/free/.style={/tikz/dd/base,ddFree,solid},
+ dd/hahn/.style={/tikz/dd/base,ddHahn,solid},
+ dd/two/.style={/tikz/dd/base,ddTwo,solid},
+ dd/four/.style={/tikz/dd/base,ddFour,solid},
+ dd/eight/.style={/tikz/dd/base,ddEight,solid},
+}
+\pgfplotsset{
+ dd/free/.style={/tikz/dd/free,mark=none},
+ dd/hahn/.style={/tikz/dd/hahn,mark=none},
+ dd/two/.style={/tikz/dd/two,mark=none},
+ dd/four/.style={/tikz/dd/four,mark=none},
+ dd/eight/.style={/tikz/dd/eight,mark=none},
+}
+% Figure 8 statistical semantics; common protocol palette unchanged.
+\tikzset{stats/lower/.style={line width=.85pt,dash pattern=on 3.5pt off 2pt,line cap=butt},
+ stats/guide/.style={line width=.65pt,dash pattern=on 2.5pt off 2.2pt,line cap=butt}}

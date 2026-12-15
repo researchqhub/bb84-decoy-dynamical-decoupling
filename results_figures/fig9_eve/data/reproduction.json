@@ -1,0 +1,20 @@
+{
+  "pns.csv": {
+    "rows": 201,
+    "byte_identical": true,
+    "max_abs": 0.0,
+    "sha256": "6286b5a0e3cd439710df57c7f278c101db78b8f37f51d686b4078806d4c1a368"
+  },
+  "intercept_0.csv": {
+    "rows": 402,
+    "byte_identical": true,
+    "max_abs": 0.0,
+    "sha256": "ea375fa2b12b4589b79338d952461cb41b26b1b0a73b5795ed93ef1ac718dc29"
+  },
+  "intercept_4.csv": {
+    "rows": 402,
+    "byte_identical": true,
+    "max_abs": 0.0,
+    "sha256": "093095cbd18980909af953ad1224c05d14eba812fe44859ece48dc3df1e3f93e"
+  }
+}
