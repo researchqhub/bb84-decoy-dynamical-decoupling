@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\input{dd_style.tex}
+% Target colors are distinct from the No DD and CPMG-4 reference colors.
+\definecolor{targetZero}{HTML}{16836D}
+\definecolor{targetTen}{HTML}{C53B55}
+\definecolor{targetHundred}{HTML}{7950A2}
+\tikzset{b/zero/.style={targetZero,solid,line width=1.1pt,line join=round,line cap=round},b/ten/.style={targetTen,solid,line width=1.1pt,line join=round,line cap=round},b/hundred/.style={targetHundred,solid,line width=1.1pt,line join=round,line cap=round},b/free/.style={ddFree,densely dotted,line width=.75pt},b/four/.style={ddFour,densely dotted,line width=.75pt},b/guide/.style={black!50,densely dotted,line width=.55pt}}
+\pgfplotsset{b/zero/.style={/tikz/b/zero,mark=none},b/ten/.style={/tikz/b/ten,mark=none},b/hundred/.style={/tikz/b/hundred,mark=none},b/free/.style={/tikz/b/free,mark=none},b/four/.style={/tikz/b/four,mark=none},b/guide/.style={/tikz/b/guide,mark=none},b/cross/.style={only marks,mark=*,mark size=1.9pt,mark options={solid,fill=white,line width=.75pt}}}
+\newcommand{\legenditem}[2]{\tikz[baseline=-.55ex]{\draw[line width=.35pt,black] (0,-.145) rectangle (.88,.145);\draw[#1] (.07,0)--(.81,0);}\hspace{3pt}#2}
+\newcommand{\budgetcurves}{%
+\addplot[b/free] table[x=fiber_distance_km,y=no_dd_at_x1,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[b/four] table[x=fiber_distance_km,y=cpmg4_at_x1,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[b/zero] table[x=fiber_distance_km,y=positive_key,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[b/ten] table[x=fiber_distance_km,y=r10,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[b/hundred] table[x=fiber_distance_km,y=r100,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[b/cross,targetZero] table[x=L,y=p_percent,col sep=comma]{data/budget_markers_0.csv};
+\addplot[b/cross,targetTen] table[x=L,y=p_percent,col sep=comma]{data/budget_markers_1.csv};
+\addplot[b/cross,targetHundred] table[x=L,y=p_percent,col sep=comma]{data/budget_markers_2.csv};}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=1.13cm},scale only axis,width=6.02cm,height=4.65cm,
+ axis lines=box,axis line style={black,line width=.5pt},tick align=inside,tick style={black,line width=.45pt},
+ major tick length=3pt,minor tick length=1.6pt,tick label style={font=\fontsize{9}{11}\selectfont,text=black},
+ label style={font=\fontsize{9.5}{11}\selectfont,text=black},title style={font=\fontsize{9.5}{12}\selectfont,align=center,text=black,yshift=1pt},
+ xlabel={Fiber distance, $L$ (km)},unbounded coords=jump,clip=true]
+\nextgroupplot[title={(a) Full distance range},xmin=0,xmax=170,xtick={0,25,50,75,100,125,150},minor x tick num=4,ymin=0,ymax=40,ytick={0,5,10,15,20,25,30,35,40},ylabel={Residual phase-error threshold (\%)}]
+\budgetcurves
+\nextgroupplot[title={(b) Near the reach boundary},xmin=120,xmax=165,xtick={120,130,140,150,160},minor x tick num=4,ymin=.01,ymax=10,ymode=log,log basis y=10,ytick={.01,.1,1,10}]
+\addplot[b/guide] coordinates {(140,.01)(140,10)};
+\budgetcurves
+\addplot[only marks,targetTen,mark=diamond*,mark size=2.8pt,mark options={solid,fill=white,line width=.85pt}] table[x=L,y=Pcrit_percent,col sep=comma]{data/budget_140.csv};
+\draw[black,line width=.55pt] (axis cs:139.2,.27)--(axis cs:136.8,.48);
+\node[anchor=west,align=left,text=black,inner sep=1.4pt,font=\fontsize{8}{9.6}\selectfont] at (axis cs:121.5,.48) {$P_{\mathrm{crit}}\approx0.2362\%$\\at 140 km};
+\node[anchor=south west,align=left,font=\fontsize{7.8}{9.3}\selectfont,text=black,inner sep=1.2pt] at (axis cs:121,.015) {Feasible:\\$p_Z<P_{\mathrm{crit}}$};
+\end{groupplot}
+\coordinate (mid) at ($(group c1r1.south west)!0.5!(group c2r1.south east)$);
+\node[anchor=north,inner sep=0pt,font=\fontsize{9}{11}\selectfont,text=black] at ($(mid)+(0,-1.12cm)$) {\begin{tabular}{@{}l@{\hspace{16pt}}l@{}}
+\legenditem{b/zero}{Positive key}&\legenditem{b/free}{No DD at $\tau_c/\tau=1$}\\[4pt]
+\legenditem{b/ten}{10 bits per million emitted gates}&\legenditem{b/four}{CPMG-4 at $\tau_c/\tau=1$}\\[4pt]
+\legenditem{b/hundred}{100 bits per million emitted gates}&
+\end{tabular}};
+\end{tikzpicture}
+\end{document}
