@@ -1,0 +1,9 @@
+{
+  "map_nodes_matched": 193844,
+  "full_grid_direct_map_checks": 120,
+  "max_full_vs_reduced_root_km": 0.0,
+  "grid": [
+    301,
+    161
+  ]
+}

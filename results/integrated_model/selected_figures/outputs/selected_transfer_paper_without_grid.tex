@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{0072B2}
+\definecolor{orangeDD}{HTML}{D55E00}
+\definecolor{greenDD}{HTML}{009E73}
+\definecolor{purpleDD}{HTML}{6A3D9A}
+\definecolor{grayDD}{HTML}{303030}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2.15cm},width=7.1cm,height=5.3cm,tick label style={font=\scriptsize},label style={font=\small},legend style={font=\scriptsize,draw=none,fill=none},axis line style={black!80,line width=.5pt},tick style={black!80},tick align=outside,unbounded coords=jump,xmode=log,xmin=.01,xmax=100,xlabel={Normalized correlation time, $\tau_c/\tau$}]
+\nextgroupplot[title={(a) Single-photon error bound},ylabel={Single-photon X error bound (\%)},legend to name=sharedlegend,legend columns=4]
+\addplot[thick,grayDD,mark=none] table[x=x,y=e0,col sep=comma]{data/selected_transfer.csv};
+\addlegendentry{No DD}
+\addplot[only marks,mark=*,mark size=1.1pt,grayDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=e,y error minus=eminus,y error plus=eplus,col sep=comma]{data/selected_transfer_mc_0.csv};
+\addplot[thick,navy,mark=none] table[x=x,y=e1,col sep=comma]{data/selected_transfer.csv};
+\addlegendentry{Hahn echo}
+\addplot[only marks,mark=*,mark size=1.1pt,navy,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=e,y error minus=eminus,y error plus=eplus,col sep=comma]{data/selected_transfer_mc_1.csv};
+\addplot[thick,orangeDD,mark=none] table[x=x,y=e2,col sep=comma]{data/selected_transfer.csv};
+\addlegendentry{CPMG-2}
+\addplot[only marks,mark=*,mark size=1.1pt,orangeDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=e,y error minus=eminus,y error plus=eplus,col sep=comma]{data/selected_transfer_mc_2.csv};
+\addplot[thick,greenDD,mark=none] table[x=x,y=e4,col sep=comma]{data/selected_transfer.csv};
+\addlegendentry{CPMG-4}
+\addplot[only marks,mark=*,mark size=1.1pt,greenDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=e,y error minus=eminus,y error plus=eplus,col sep=comma]{data/selected_transfer_mc_4.csv};
+\nextgroupplot[title={(b) Secret key-rate bound},ylabel={Key rate (bits/$10^6$ windows)}]
+\addplot[thick,grayDD,mark=none] table[x=x,y=R0,col sep=comma]{data/selected_transfer.csv};
+\addplot[only marks,mark=*,mark size=1.1pt,grayDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=R,y error minus=Rminus,y error plus=Rplus,col sep=comma]{data/selected_transfer_mc_0.csv};
+\addplot[thick,navy,mark=none] table[x=x,y=R1,col sep=comma]{data/selected_transfer.csv};
+\addplot[only marks,mark=*,mark size=1.1pt,navy,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=R,y error minus=Rminus,y error plus=Rplus,col sep=comma]{data/selected_transfer_mc_1.csv};
+\addplot[thick,orangeDD,mark=none] table[x=x,y=R2,col sep=comma]{data/selected_transfer.csv};
+\addplot[only marks,mark=*,mark size=1.1pt,orangeDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=R,y error minus=Rminus,y error plus=Rplus,col sep=comma]{data/selected_transfer_mc_2.csv};
+\addplot[thick,greenDD,mark=none] table[x=x,y=R4,col sep=comma]{data/selected_transfer.csv};
+\addplot[only marks,mark=*,mark size=1.1pt,greenDD,forget plot,error bars/.cd,y dir=both,y explicit] table[x=x,y=R,y error minus=Rminus,y error plus=Rplus,col sep=comma]{data/selected_transfer_mc_4.csv};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.south west)!0.5!(group c2r1.south east)+(0,-1.05cm)$) {\ref{sharedlegend}};
+\end{tikzpicture}
+\end{document}

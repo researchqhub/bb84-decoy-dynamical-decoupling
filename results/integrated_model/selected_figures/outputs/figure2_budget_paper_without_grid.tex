@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{0072B2}
+\definecolor{orangeDD}{HTML}{D55E00}
+\definecolor{greenDD}{HTML}{009E73}
+\definecolor{purpleDD}{HTML}{6A3D9A}
+\definecolor{grayDD}{HTML}{303030}
+\begin{document}
+
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.05cm},width=7.35cm,height=5.4cm,tick label style={font=\scriptsize},label style={font=\small},legend style={font=\scriptsize,draw=none,fill=none},axis line style={black!80,line width=.5pt},tick style={black!80},tick align=outside,unbounded coords=jump,xlabel={Fiber distance (km)}]
+\nextgroupplot[xmin=0,xmax=170,ymin=0,ymax=40,ylabel={Maximum tolerable residual phase error (\%)},title={(a) Full distance range},legend to name=sharedlegend,legend columns=3]
+\addplot[very thick,navy,mark=none] table[x=fiber_distance_km,y=positive_key,col sep=comma]{data/figure2_budget_data.csv};\addlegendentry{Positive key}
+\addplot[very thick,orangeDD,mark=none] table[x=fiber_distance_km,y=r10,col sep=comma]{data/figure2_budget_data.csv};\addlegendentry{10 bits / million windows}
+\addplot[very thick,purpleDD,mark=none] table[x=fiber_distance_km,y=r100,col sep=comma]{data/figure2_budget_data.csv};\addlegendentry{100 bits / million windows}
+\addplot[thick,grayDD,dashed] table[x=fiber_distance_km,y=no_dd_at_x1,col sep=comma]{data/figure2_budget_data.csv};\addlegendentry{No DD at $\tau_c/\tau=1$}
+\addplot[thick,greenDD,dashed] table[x=fiber_distance_km,y=cpmg4_at_x1,col sep=comma]{data/figure2_budget_data.csv};\addlegendentry{CPMG-4 at $\tau_c/\tau=1$}
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,navy] coordinates {(143.950559826925,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,navy] coordinates {(158.42167556077675,0.06978258442649296)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,orangeDD] coordinates {(127.71881821186189,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,orangeDD] coordinates {(140.4210965606419,0.06978258442649296)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,purpleDD] coordinates {(97.96051370918035,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,purpleDD] coordinates {(108.44958418952282,0.06978258442649296)};
+\nextgroupplot[xmin=120,xmax=165,ymode=log,ymin=.01,ymax=10,title={(b) Near the reach boundary (log scale)}]
+\addplot[very thick,navy,mark=none] table[x=fiber_distance_km,y=positive_key,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[very thick,orangeDD,mark=none] table[x=fiber_distance_km,y=r10,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[very thick,purpleDD,mark=none] table[x=fiber_distance_km,y=r100,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[thick,grayDD,dashed] table[x=fiber_distance_km,y=no_dd_at_x1,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[thick,greenDD,dashed] table[x=fiber_distance_km,y=cpmg4_at_x1,col sep=comma]{data/figure2_budget_data.csv};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,navy] coordinates {(143.950559826925,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,navy] coordinates {(158.42167556077675,0.06978258442649296)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,orangeDD] coordinates {(127.71881821186189,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,orangeDD] coordinates {(140.4210965606419,0.06978258442649296)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,purpleDD] coordinates {(97.96051370918035,4.758129098202021)};
+\addplot[only marks,mark=o,mark size=1.7pt,mark options={fill=white},forget plot,purpleDD] coordinates {(108.44958418952282,0.06978258442649296)};
+\node[anchor=south west,font=\scriptsize] at (axis cs:148,5.0) {No DD};
+\node[anchor=south west,font=\scriptsize,text=greenDD!70!black] at (axis cs:120.5,0.078) {CPMG-4};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.south west)!0.5!(group c2r1.south east)+(0,-1.05cm)$) {\ref{sharedlegend}};
+\end{tikzpicture}
+
+\end{document}
