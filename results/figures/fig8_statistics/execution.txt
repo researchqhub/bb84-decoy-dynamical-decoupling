@@ -1,5 +1,0 @@
- Npi  Nblock        M  positive       F       lo       hi      sim
-   0 4691173 4.691173      3974 0.99350 0.990490 0.995750 0.988614
-   4 1638819 1.638819      3733 0.93325 0.925069 0.940791 0.920359
-PASS: original counts and probabilities reproduced within tolerance.
-Total Monte Carlo blocks: 176000
