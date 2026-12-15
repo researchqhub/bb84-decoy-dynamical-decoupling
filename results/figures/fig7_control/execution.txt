@@ -1,0 +1,86 @@
+Panel 0 verified
+Panel 1 verified
+{
+  "target_bits_per_gate": 1e-05,
+  "distance_nodes": 301,
+  "correlation_nodes": 161,
+  "calibrations": 2,
+  "map_nodes": 96922,
+  "control_comparisons": 484610,
+  "physical_probability_values": 1610,
+  "Monte_Carlo_blocks": 0,
+  "optical_pairs_per_full_grid": 65400,
+  "boundary_roots_verified": 1610,
+  "boundary_full_grid_fallbacks": 0,
+  "boundary_bracket_halfwidth_km": 1e-06,
+  "minimum_signed_bracket_margin_bits_per_gate": 9.285631667738234e-13,
+  "max_boundary_root_signed_residual": 3.5744790374131474e-19,
+  "reference_max_boundary_difference_km": 2.842170943040401e-14,
+  "reference_category_changes": 0,
+  "near_budget_direct_checks": 0,
+  "direct_map_node_checks": 60,
+  "perfect_reach_km": 140.5971346722689,
+  "Pcrit140_percent": 0.23623593227310383,
+  "at_reference": [
+    {
+      "m": 0,
+      "p_percent": 4.758129098202021,
+      "R_per_million": 1.5172759012666668,
+      "strictly_feasible": false,
+      "in_main_family": true
+    },
+    {
+      "m": 1,
+      "p_percent": 0.7853736507357172,
+      "R_per_million": 8.73896567114283,
+      "strictly_feasible": false,
+      "in_main_family": true
+    },
+    {
+      "m": 2,
+      "p_percent": 0.2675623827804193,
+      "R_per_million": 9.926124569880256,
+      "strictly_feasible": false,
+      "in_main_family": true
+    },
+    {
+      "m": 3,
+      "p_percent": 0.12081275510264265,
+      "R_per_million": 10.274211253443491,
+      "strictly_feasible": true,
+      "in_main_family": false
+    },
+    {
+      "m": 4,
+      "p_percent": 0.06978258442649296,
+      "R_per_million": 10.396601166609793,
+      "strictly_feasible": true,
+      "in_main_family": true
+    },
+    {
+      "m": 8,
+      "p_percent": 0.01763376175663195,
+      "R_per_million": 10.522173384812357,
+      "strictly_feasible": true,
+      "in_main_family": true
+    }
+  ],
+  "full_grid_and_reduced_direct_counts": {
+    "direct_calls": 27910,
+    "rate_evaluations": 357658800
+  },
+  "inverse_stats": {
+    "pairs_screened": 19750800,
+    "candidate_roots": 204,
+    "affine_rate_evaluations": 64419000,
+    "full_grid_brackets": 204
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  },
+  "all_checks_passed": true
+}
+PASS: Figure 7 numerical checks.

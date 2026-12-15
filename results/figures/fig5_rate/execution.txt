@@ -1,0 +1,64 @@
+           Source  Target  No DD (km)  CPMG-4 (km)  Gain (km)
+0         Initial     0.0  138.343252   150.316039  11.972787
+1         Initial    10.0  119.175191   129.017458   9.842267
+2         Initial   100.0   85.007146    93.073870   8.066724
+3        300 x 55     0.0  143.950302   158.421366  14.471064
+4        300 x 55    10.0  127.718684   140.420722  12.702039
+5        300 x 55   100.0   97.960502   108.449378  10.488877
+6       600 x 109     0.0  143.950560   158.421676  14.471116
+7       600 x 109    10.0  127.718818   140.421097  12.702278
+8       600 x 109   100.0   97.960514   108.449584  10.489070
+9   Ratio >= 0.02     0.0  143.765445   158.274387  14.508942
+10  Ratio >= 0.02    10.0  127.518025   140.263082  12.745057
+11  Ratio >= 0.02   100.0   97.739949   108.282705  10.542756
+12  Ratio >= 0.10     0.0  142.973682   157.641390  14.667708
+13  Ratio >= 0.10    10.0  126.662951   139.586546  12.923595
+14  Ratio >= 0.10   100.0   96.806500   107.572219  10.765719
+     L  N      Initial    Optimized        mu        nu
+0   49  0   746.745768  2127.087175  0.577496  0.001155
+1  100  0    40.196322    87.242911  0.362771  0.000726
+2  140  0     0.000000     1.517276  0.230785  0.000462
+3   49  4  1081.104140  3343.705276  0.654324  0.001309
+4  100  4    67.345022   168.330024  0.459299  0.000919
+5  140  4     3.360704    10.396601  0.335192  0.000670
+   nu/mu lower bound  Perfect phase rate (bits/million)
+0              0.002                          10.564877
+1              0.020                          10.413854
+2              0.100                           9.784934
+{
+  "grid_distance_points": 471,
+  "plotted_curve_slots": 1884,
+  "finite_positive_plot_values": 1529,
+  "main_curve_rate_evaluations": 61607742,
+  "total_rate_evaluations_original_calculation": 84348469,
+  "direct_calls": 2429,
+  "independent_affine_configurations": 12,
+  "independent_affine_grid_comparisons": 784800,
+  "max_affine_difference": 2.7755575615628914e-17,
+  "monte_carlo_blocks": 0,
+  "references": {
+    "F4_perfect_phase_sensitivity.csv": {
+      "byte_identical": true,
+      "sha256": "9960fb35bfdbea4c0feea2cdef4253817621e1f6407b016ec453a142ab05ea39"
+    },
+    "F4_points.csv": {
+      "byte_identical": true,
+      "sha256": "1943412abc26d6a0935a9f84784260ff264b891c5f83699af6e3493a90499431"
+    },
+    "F4_rates.csv": {
+      "byte_identical": true,
+      "sha256": "82c32711d6a7532ce1bed9a9a6a72ee8e4156e6378d00b72c3eef8f3e8886196"
+    },
+    "F4_reach.csv": {
+      "byte_identical": true,
+      "sha256": "6deef89aedd652394539416b62ba7f595155bcc28476174fd8b0ffe65496119e"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  }
+}
+PASS: Figure 5 numerical checks.

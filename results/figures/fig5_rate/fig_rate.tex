@@ -1,0 +1,64 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\input{dd_style.tex}
+% Solid curves throughout. Hue identifies control; shade and width identify source.
+\colorlet{freeInitial}{ddFree!65!white}
+\colorlet{fourInitial}{ddFour!65!white}
+\tikzset{
+ rate/freeopt/.style={ddFree,solid,line width=1.12pt,line cap=round,line join=round},
+ rate/fouropt/.style={ddFour,solid,line width=1.12pt,line cap=round,line join=round},
+ rate/freeinit/.style={freeInitial,solid,line width=.86pt,line cap=round,line join=round},
+ rate/fourinit/.style={fourInitial,solid,line width=.86pt,line cap=round,line join=round}}
+\pgfplotsset{
+ rate/freeopt/.style={/tikz/rate/freeopt,mark=none},
+ rate/fouropt/.style={/tikz/rate/fouropt,mark=none},
+ rate/freeinit/.style={/tikz/rate/freeinit,mark=none},
+ rate/fourinit/.style={/tikz/rate/fourinit,mark=none},
+ rate/target/.style={black!57,densely dotted,line width=.6pt,mark=none,forget plot},
+ rate/cross/.style={only marks,mark=*,mark size=1.8pt,mark options={solid,fill=white,line width=.75pt},forget plot}}
+\newcommand{\legenditem}[2]{\tikz[baseline=-.55ex]{\draw[line width=.35pt,black] (0,-.145) rectangle (.88,.145);\draw[#1] (.07,0)--(.81,0);}\hspace{3pt}#2}
+\newcommand{\ratecurves}{%
+ \addplot[rate/freeinit] table[x=L,y=fixed0,col sep=comma]{data/F4_rates.csv};
+ \addplot[rate/fourinit] table[x=L,y=fixed4,col sep=comma]{data/F4_rates.csv};
+ \addplot[rate/freeopt] table[x=L,y=opt0,col sep=comma]{data/F4_rates.csv};
+ \addplot[rate/fouropt] table[x=L,y=opt4,col sep=comma]{data/F4_rates.csv};
+ \addplot[rate/cross,ddFree] table[x={No DD (km)},y=Target,col sep=comma]{data/rate_crossings.csv};
+ \addplot[rate/cross,ddFour] table[x={CPMG-4 (km)},y=Target,col sep=comma]{data/rate_crossings.csv};
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=1.13cm},
+ scale only axis,width=6.02cm,height=4.65cm,
+ axis lines=box,axis line style={black,line width=.5pt},
+ tick align=inside,tick style={black,line width=.45pt},
+ major tick length=3pt,minor tick length=1.6pt,
+ tick label style={font=\fontsize{9}{11}\selectfont,text=black},
+ label style={font=\fontsize{9.5}{11}\selectfont,text=black},
+ title style={font=\fontsize{9.5}{12}\selectfont,align=center,text=black,yshift=1pt},
+ xlabel={Fiber distance, $L$ (km)},
+ ymode=log,log basis y=10,unbounded coords=jump,clip=true,
+ ]
+\nextgroupplot[title={(a) Full distance range},xmin=0,xmax=170,xtick={0,25,50,75,100,125,150},minor x tick num=4,ymin=.1,ymax=100000,ytick={.1,1,10,100,1000,10000,100000},ylabel={\shortstack{Key-rate lower bound\\(bits per $10^6$ emitted gates)}}]
+\addplot[rate/target] coordinates {(0,10) (170,10)};
+\addplot[rate/target] coordinates {(0,100) (170,100)};
+\ratecurves
+\node[anchor=south east,font=\fontsize{8}{10}\selectfont,inner sep=2pt] at (axis cs:166,10) {10};
+\node[anchor=south east,font=\fontsize{8}{10}\selectfont,inner sep=2pt] at (axis cs:166,100) {100};
+\nextgroupplot[title={(b) Near the reach boundary},xmin=120,xmax=165,xtick={120,130,140,150,160},minor x tick num=4,ymin=.01,ymax=100,ytick={.01,.1,1,10,100}]
+\addplot[rate/target] coordinates {(120,10) (165,10)};
+\addplot[rate/target] coordinates {(120,100) (165,100)};
+\ratecurves
+\node[anchor=south east,font=\fontsize{8}{10}\selectfont,inner sep=2pt] at (axis cs:163.5,10) {10};
+\end{groupplot}
+\coordinate (mid) at ($(group c1r1.south west)!0.5!(group c2r1.south east)$);
+\node[anchor=north,inner sep=0pt,font=\fontsize{9}{11}\selectfont,text=black] at ($(mid)+(0,-1.12cm)$) {\begin{tabular}{@{}l@{\hspace{18pt}}l@{}}
+\legenditem{rate/freeopt}{No DD, optimized}&\legenditem{rate/fouropt}{CPMG-4, optimized}\\[4pt]
+\legenditem{rate/freeinit}{No DD, initial}&\legenditem{rate/fourinit}{CPMG-4, initial}
+\end{tabular}};
+\end{tikzpicture}
+\end{document}

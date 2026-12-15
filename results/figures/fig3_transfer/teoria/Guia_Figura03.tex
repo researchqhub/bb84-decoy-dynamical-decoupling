@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,graphicx,booktabs,tabularx,array,xcolor,tikz,fancyhdr,enumitem,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[margin=2.2cm,headheight=15pt,headsep=0.55cm,footskip=0.85cm]{geometry}
+\definecolor{accent}{HTML}{007EBB}
+\definecolor{pale}{HTML}{EAF5FA}
+\definecolor{warn}{HTML}{C0392B}
+\definecolor{good}{HTML}{2E8B57}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=accent,citecolor=accent,pdftitle={Figura 3: transferencia de desempeño físico a criptográfico}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small BB84 $\mid$ Guía de fundamentación}\fancyhead[R]{\small Figura 3}\fancyfoot[L]{\small Documento de estudio • V11-Eve}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\key}[2]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\par\smallskip #2}}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pz}{p_Z^{(m)}}
+\newcommand{\emu}{E_\mu^Z}
+\newcommand{\Rgate}{R_{\mathrm{gate}}^{L}}
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\rule{\linewidth}{1.5pt}}\\[7pt]
+{\large\textbf{GUÍA DE ESTUDIO Y DEFENSA CIENTÍFICA}}\\[7pt]
+{\Huge\bfseries Figura 3. Transferencia del control de memoria\\al desempeño criptográfico\par}
+\vspace{8pt}
+{\large Del error de fase residual a la cota inferior de tasa secreta}\par
+\smallskip
+{\small Manuscrito: \emph{Phase-error budgets and quantum memory control in decoy-state BB84 under temporally correlated noise}. V11-Eve.}\par
+\vspace{6pt}
+\begin{center}\includegraphics[width=\linewidth]{fig_transfer.pdf}\end{center}
+\smallskip
+\key{Pregunta que responde la figura}{¿Cuánto de la mejora física de la memoria realmente se traduce en ventaja criptográfica certificable en BB84 con weak decoy? La figura convierte $\pz$ en dos magnitudes criptográficas inferidas: el argumento entrópico monofotónico $\bar e_1^{X,U}$ y la cota inferior de tasa secreta asintótica $\Rgate$.}
+\textbf{Resultado de referencia.} Para $L=49$ km y $\tau_c/\tau=1$, pasar de no aplicar DD a CPMG-4 reduce el argumento entrópico de aproximadamente $6.67\%$ a $2.08\%$ y eleva la tasa de alrededor de $747$ a $1081$ bits por millón de compuertas emitidas. La figura demuestra que una mejora física real sí se transfiere a la seguridad, pero de forma no lineal.
+\vfill
+\par\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Alcance & Puente entre la física de la memoria y la salida criptográfica de decoy-state BB84.\\
+Fuentes internas & Manuscrito V11-Eve, resultados principales y código \texttt{calculate\_03\_transfer.py}.\\
+Elementos mostrados & Panel (a): $\bar e_1^{X,U}$; panel (b): $\Rgate$.\\
+\bottomrule
+\end{tabularx}\par
+\newpage
+\tableofcontents
+\newpage
+\section{Qué representa exactamente la figura}
+La Figura 3 no introduce un nuevo modelo de ruido. Parte de la salida física de la Figura 2, es decir, de la probabilidad efectiva de error de fase de memoria $\pz(\tau_c/\tau)$ para cada secuencia de control $m\in\{0,1,2,4\}$, y pregunta cómo esa cantidad modifica dos salidas criptográficas.
+
+\begin{itemize}
+\item \textbf{Panel (a):} muestra el argumento de entropía monofotónica en la base $X$, denotado $\bar e_1^{X,U}$. Es el argumento entrópico conservador, recortado a $1/2$, de la cota superior del error monofotónico en $X$. Su uso para privacidad en $Z$ requiere las hipótesis de seguridad del receptor efectivo.
+\item \textbf{Panel (b):} muestra la cota inferior de tasa secreta asintótica por compuerta emitida, aquí reescalada a bits por millón de compuertas emitidas.
+\end{itemize}
+
+\key{Idea central}{La Figura 2 responde: ``¿cuánto mejora físicamente la memoria?'' La Figura 3 responde: ``¿cuánto de esa mejora física se convierte en mejora criptográfica utilizable?''}
+
+\section{Ruta lógica: del error físico a la salida criptográfica}
+\begin{center}
+\begin{tikzpicture}[node distance=4.5mm, every node/.style={font=\small}, b/.style={draw=accent!65,rounded corners=2pt,fill=pale,align=center,text width=13.2cm,minimum height=9mm,inner sep=5pt},arr/.style={-{Stealth[length=2.2mm]},line width=.6pt,draw=accent}]
+\node[b] (a) {\textbf{Entrada física}\\ Probabilidad residual de flip de fase de memoria: $\pz(x)$, con $x=\tau_c/\tau$.};
+\node[b,below=of a] (b) {\textbf{Canal óptico y detección}\\ Se combinan transmisión de fibra, errores ópticos, dark counts e intensidades signal/weak decoy.};
+\node[b,below=of b] (c) {\textbf{Inferencia decoy}\\ A partir de las ganancias observadas se calcula la cota inferior del rendimiento monofotónico $Y_1^L$.};
+\node[b,below=of c] (d) {\textbf{Error monofotónico efectivo}\\ El error de memoria entra sólo en la base $X$ y eleva $e_1^{X,U}$.};
+\node[b,below=of d] (e) {\textbf{Salida criptográfica}\\ Se evalúa $\Rgate = W\big[\mu e^{-\mu}Y_1^L(1-h_2(e_1^{X,U}))-f_{\rm EC}Q_\mu h_2(E_\mu^Z)\big]$.};
+\foreach \i/\j in {a/b,b/c,c/d,d/e}{\draw[arr] (\i)--(\j);} 
+\end{tikzpicture}
+\end{center}
+
+\section{Entradas fijas en esta figura}
+La figura se genera con parámetros fijados para aislar el efecto del control de memoria:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Símbolo & Valor & Significado \\\midrule
+$L$ & $49$ km & Longitud fija de fibra. \\
+$\mu$ & $0.1$ & Intensidad signal. \\
+$\nu$ & $0.02$ & Intensidad weak decoy. \\
+$W$ & $0.20$ & Peso de ventanas de señal con bases $Z,Z$: $P_\mu P_{A,Z}P_{B,Z}=0.8\times0.5\times0.5$. \\
+$f_{\rm EC}$ & $1.16$ & Ineficiencia de corrección de errores. \\
+$p_d$ & $10^{-5}$ & Dark count por ventana. \\
+$x=\tau_c/\tau$ & $10^{-2}$ a $10^2$ & Variable horizontal del barrido. \\
+$m$ & $0,1,2,4$ & Secuencias comparadas: No DD, Hahn, CPMG-2, CPMG-4. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Ecuaciones base de la figura}
+\subsection{Paso 1: error físico de memoria}
+La entrada es la probabilidad efectiva de flip de fase modelada en la Figura 2:
+\begin{equation}
+\pz(x)=\frac{1-e^{-\chi_m(x)}}{2}.
+\end{equation}
+Aquí $\chi_m(x)$ ya fue calculada mediante el modelo OU con dynamical decoupling.
+
+\subsection{Paso 2: ganancias ópticas}
+Para una intensidad media $a\in\{\mu,\nu\}$, la ganancia total se modela como
+\begin{equation}
+Q_a = g_a + (1-g_a)p_d,
+\qquad g_a = 1-e^{-a\eta},
+\end{equation}
+donde $\eta=0.85\,10^{-0.02L}$ es la eficiencia total de transmisión y detección.
+
+La fracción de error en la base $Z$ para signal depende del error óptico de canal $q$:
+\begin{equation}
+T_\mu^Z = g_\mu q + (1-g_\mu)\frac{p_d}{2}.
+\end{equation}
+En la base $X$, el error total para la intensidad weak decoy incorpora además el error de memoria:
+\begin{equation}
+T_\nu^X = g_\nu\left[q + (1-2q)\pz\right] + (1-g_\nu)\frac{p_d}{2}.
+\end{equation}
+
+\subsection{Paso 3: cota decoy del rendimiento monofotónico}
+La cota inferior del rendimiento monofotónico usada en esta figura es
+\begin{equation}
+Y_1^L = \max\!\left\{0,\frac{e^{\nu}Q_\nu - (\nu/\mu)^2 e^{\mu}Q_\mu - \bigl(1-(\nu/\mu)^2\bigr)p_d}{\nu(1-\nu/\mu)}\right\}.
+\end{equation}
+\key{Observación clave}{En esta figura, $Y_1^L$ no depende directamente del DD. El DD actúa sobre $\pz$, y $\pz$ afecta sobre todo a $T_\nu^X$ y por tanto a $e_1^{X,U}$.}
+
+\subsection{Paso 4: argumento entrópico monofotónico}
+El panel (a) muestra el argumento monofotónico efectivo
+\begin{equation}
+\bar e_1^{X,U}=\min\left\{\frac{1}{2},\frac{e^{\nu}T_\nu^X-p_d/2}{\nu Y_1^L}\right\}.
+\end{equation}
+En el código, esto también puede escribirse de forma afín como
+\begin{equation}
+\bar e_1^{X,U}(x,m)=\min\{1/2,e_0+\kappa\,\pz(x,m)\},
+\end{equation}
+con $e_0$ y $\kappa$ determinados por los parámetros ópticos fijos. Esto explica por qué las curvas del panel (a) heredan la forma de $\pz(x)$.
+
+\subsection{Paso 5: tasa secreta asintótica}
+El panel (b) se obtiene con
+\begin{equation}
+\Rgate = W\max\!\left\{0,\mu e^{-\mu}Y_1^L\bigl(1-h_2(\bar e_1^{X,U})\bigr)-f_{\rm EC}Q_\mu h_2(E_\mu^Z)\right\},
+\end{equation}
+donde
+\begin{equation}
+E_\mu^Z = \frac{T_\mu^Z}{Q_\mu},
+\qquad
+h_2(u)=-u\log_2 u-(1-u)\log_2(1-u).
+\end{equation}
+El gráfico muestra $10^6\Rgate$. En el modelo nominal los yields son iguales en ambas bases; con conteos simulados se calculan separadamente, usando $Y_1^{X,L}$ en el denominador del error y $Y_1^{Z,L}$ en la tasa.
+
+\section{Cómo leer físicamente cada panel}
+\subsection{Panel (a)}
+Cuando $x=\tau_c/\tau$ es pequeño, el ruido se descorrelaciona rápidamente durante el almacenamiento y DD ayuda menos. Cuando $x\sim1$ o mayor, el entorno retiene memoria temporal y DD puede cancelar una fracción importante de la fase acumulada. Por eso el error monofotónico cae al aumentar el orden del control.
+
+La predicción negra (No DD) es horizontal por construcción: se fija $\chi_0(\tau)=0.1$ para todo $x$, igual que en el panel (a) de la Figura 2.
+
+\subsection{Panel (b)}
+La tasa secreta crece cuando $\bar e_1^{X,U}$ disminuye, pero la relación no es lineal. La tasa se satura porque otros términos del protocolo quedan fijos: pérdidas ópticas, dark counts, ineficiencia de EC y la propia cota decoy.
+
+\key{Conclusión científica}{La figura demuestra que la mejora física en la memoria genera una mejora de la cota criptográfica predicha bajo las hipótesis del modelo, pero también muestra rendimientos decrecientes: reducir aún más el error físico no siempre produce un aumento proporcional de la tasa secreta.}
+
+\section{Qué significan líneas, marcadores y barras}
+Esto es importante y conviene decirlo con precisión en el manuscrito.
+
+\begin{itemize}
+\item \textbf{Líneas continuas:} predicción analítica del modelo en una malla fina de 241 valores de $x$ para cada secuencia. Como hay 4 secuencias y 2 paneles, se representan 1928 valores trazados en total.
+\item \textbf{Marcadores:} medias plug-in estimadas en una malla de 9 valores de $x$ por secuencia.
+\item \textbf{Barras:} percentiles empíricos 2.5 y 97.5 de los 2000 bloques Monte Carlo por configuración; no son intervalos de confianza de la media ni cotas de seguridad de clave finita.
+\end{itemize}
+
+\textbf{Recomendación editorial:} la frase
+\begin{quote}
+\emph{Lines: analytical prediction; markers: plug-in means; bars: central 95\%.}
+\end{quote}
+no debe ir dentro del área de la gráfica. Lo correcto es ponerla en la \textbf{leyenda de la figura} (caption) o, si se desea, una sola vez en la sección de métodos numéricos. En el gráfico puede quedar implícito visualmente.
+
+\section{Cuántas evaluaciones y cuántas simulaciones hay realmente}
+Aquí conviene distinguir entre \textbf{evaluación analítica} y \textbf{simulación Monte Carlo}.
+
+\subsection{Parte analítica}
+\begin{itemize}
+\item 241 valores de $x$ por secuencia.
+\item 4 secuencias ($m=0,1,2,4$).
+\item Total de configuraciones analíticas: $241\times4=964$.
+\item Como se grafican dos magnitudes por configuración, se obtienen $1928$ valores graficados.
+\end{itemize}
+
+\subsection{Parte Monte Carlo}
+\begin{itemize}
+\item 9 puntos de muestreo por secuencia.
+\item 4 secuencias.
+\item Total de configuraciones Monte Carlo: $9\times4=36$.
+\item 2000 bloques Monte Carlo por configuración.
+\item Total de bloques: $36\times2000=72000$.
+\item Cada bloque representa $2\times10^8$ compuertas emitidas.
+\item Total representado: $1.44\times10^{13}$ compuertas emitidas.
+\end{itemize}
+
+\key{Respuesta corta}{Sí hay simulación en la Figura 3, pero sólo para caracterizar la dispersión de los estimadores por bloques en torno a las predicciones analíticas. Las curvas principales provienen de ecuaciones; las barras provienen de Monte Carlo por bloques.}
+
+\section{¿Por qué no aparece CPMG-8 aquí?}
+La figura se diseñó para mostrar el puente criptográfico con el subconjunto operativo principal $\{\text{No DD},\text{Hahn},\text{CPMG-2},\text{CPMG-4}\}$. Incluir CPMG-8 no rompería el \emph{scope}, pero tampoco es indispensable. El valor agregado de CPMG-8 se estudia mejor cuando el foco está en rendimientos decrecientes o selección del control suficiente.
+
+En otras palabras: esta figura prioriza claridad del mensaje sobre exhaustividad total del menú de controles.
+
+\section{Qué aporta esta figura al paper}
+\begin{enumerate}
+\item Demuestra que la mejora física no se queda en una métrica abstracta de la memoria.
+\item Traduce esa mejora a magnitudes criptográficas reconocibles: un argumento entrópico y una tasa de clave.
+\item Justifica científicamente por qué vale la pena controlar la memoria: porque mejora una tasa certificable, no sólo una coherencia aislada.
+\item Prepara el terreno para las figuras posteriores de diseño inverso, donde se preguntará cuánta protección física es suficiente para alcanzar una meta criptográfica.
+\end{enumerate}
+
+\section{Cómo defenderla oralmente en una exposición}
+Si te preguntan ``¿qué muestra realmente la Figura 3?'', una respuesta sólida es:
+\begin{quote}
+La Figura 3 es el puente entre la física y la criptografía. Tomamos el error de fase residual de la memoria, obtenido con el modelo OU y dynamical decoupling, y lo insertamos en las expresiones decoy-state para estimar el error monofotónico y la tasa secreta. Así demostramos que controlar la memoria no sólo reduce decoherencia, sino que mejora una magnitud criptográfica certificable.
+\end{quote}
+
+Si te preguntan por las barras:
+\begin{quote}
+No son decorativas. Son intervalos centrales del 95\% obtenidos por Monte Carlo por bloques. Verifican que la predicción analítica cae dentro de la dispersión esperada del estimador para cada configuración muestreada.
+\end{quote}
+
+\section{Archivos asociados}
+\begin{itemize}
+\item \texttt{fig\_transfer.tex}: figura en LaTeX/PGFPlots.
+\item \texttt{dd\_style.tex}: estilo común y paleta compartida.
+\item \texttt{calculate\_03\_transfer.py}: script reproducible de cálculo.
+\item \texttt{data/selected\_transfer.csv}: curvas analíticas continuas.
+\item \texttt{data/selected\_transfer\_mc.csv}: resumen conjunto de puntos muestreados.
+\item \texttt{data/selected\_transfer\_mc\_0.csv}, \texttt{\_1.csv}, \texttt{\_2.csv}, \texttt{\_4.csv}: subconjuntos por secuencia para graficación y auditoría.
+\item \texttt{data/transfer\_checks.json}: verificación numérica.
+\end{itemize}
+
+\key{Por qué parece que hay ``cinco'' archivos Monte Carlo}{Hay un archivo agregado con todos los puntos muestreados (\texttt{selected\_transfer\_mc.csv}) y cuatro archivos separados por secuencia ($m=0,1,2,4$). No son cinco secuencias; son cuatro secuencias más un consolidado.}
+
+\section*{Cierre}
+La Figura 3 es una de las piezas más importantes del artículo porque responde la objeción natural del revisor: \emph{``¿De qué sirve reducir el error físico de la memoria si eso no mejora la seguridad o la tasa del protocolo?''} Esta figura responde esa objeción con ecuaciones, con curvas analíticas y con respaldo Monte Carlo.
+
+\end{document}
