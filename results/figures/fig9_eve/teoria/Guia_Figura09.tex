@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,tabularx,xcolor,tikz,fancyhdr,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[margin=2.35cm,headheight=15pt]{geometry}
+\definecolor{accent}{HTML}{007EBB}
+\definecolor{pale}{HTML}{EAF1F7}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small BB84 $\mid$ Fundamentación científica}\fancyhead[R]{\small Figura 9}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\key}[2]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\par\smallskip #2}}\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\rule{\linewidth}{1.3pt}}\\[6pt]
+{\small\bfseries GUÍA DE ESTUDIO Y DEFENSA CIENTÍFICA}\\[9pt]
+{\Huge\bfseries Figura 9. Perfiles adversariales y respuesta del estimador\par}
+\bigskip
+{\large Qué aporta el señuelo débil y qué aporta el control de memoria}\par
+\smallskip
+Material complementario de V11-Eve; reproducción de los escenarios del apéndice de perfiles adversariales. No es una nueva prueba de seguridad.
+\begin{center}\includegraphics[width=\linewidth]{../fig_eve_tests.pdf}\end{center}
+\key{Pregunta científica}{¿Por qué proteger la memoria con DD no reemplaza la estimación decoy y por qué esta última no elimina la necesidad de controlar los errores físicos de la memoria?}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,b/.style={draw=accent!60,fill=pale,rounded corners=2pt,align=center,text width=13cm,inner sep=6pt},a/.style={-{Stealth[length=2mm]},draw=accent}]
+\node[b](p){\textbf{Entradas} --- intensidades, distancia, ruido OU, probabilidad de fondo, peso del perfil};
+\node[b,below=of p](o){\textbf{Observables modelados} --- ganancias $Q_a^b$ y ganancias de error $T_a^b$};
+\node[b,below=of o](e){\textbf{Estimación decoy} --- $Y_1^{Z,L}$, $Y_1^{X,L}$, $e_1^{X,U}$};
+\node[b,below=of e](r){\textbf{Salida} --- cota de tasa asintótica en el modelo; no identificación de Eve};
+\foreach \i/\j in {p/o,o/e,e/r}{\draw[a](\i)--(\j);}
+\end{tikzpicture}
+\end{center}
+\vfill
+\textbf{Dos pruebas, dos mecanismos.} El panel (a) altera la procedencia fotónica de las detecciones. El panel (b) altera las probabilidades de error, manteniendo las ganancias. Ninguno mide directamente información de Eve.
+\newpage
+\section{Del perfil PNS a las ganancias: panel (a)}
+Con fase óptica aleatorizada, $P_a(n)=e^{-a}a^n/n!$. La ganancia nominal genuina y la probabilidad multifotónica son
+\begin{align}
+ g_a&=\sum_{n\ge0}P_a(n)[1-(1-\eta)^n]=1-e^{-a\eta},\\
+ P_{\ge2}(a)&=1-e^{-a}(1+a),\qquad \eta=0.85\,10^{-0.02 L}.
+\end{align}
+Se construye un perfil común, dependiente de $n$ y no de la etiqueta de intensidad, con probabilidad genuina $g_n^{\rm PNS}=s\,\mathbf1_{n\ge2}$. Se elige $s=g_\mu/P_{\ge2}(\mu)$ para preservar la ganancia de señal. A 77 km, $s\simeq0.523297$.
+\begin{align}
+ g_n(\lambda)&=(1-\lambda)[1-(1-\eta)^n]+\lambda s\mathbf1_{n\ge2},\\
+ g_a(\lambda)&=\sum_n P_a(n)g_n(\lambda)=(1-\lambda)g_a+\lambda sP_{\ge2}(a),\\
+ Q_a(\lambda)&=g_a(\lambda)+d_0[1-g_a(\lambda)],\\
+ T_a^b(\lambda)&=g_a(\lambda)e_b^{\rm sig}+\tfrac12d_0[1-g_a(\lambda)].
+\end{align}
+Aquí $d_0=10^{-5}$ y $e_b^{\rm sig}$ se mantiene fijo. Por construcción, $g_\mu(\lambda)=g_\mu$; el señuelo no queda fijo porque su peso multifotónico relativo es menor. La caída de $g_\nu$ es afín en $\lambda$; el aspecto curvo en la figura procede del eje vertical logarítmico, no de una dinámica no lineal.
+\begin{equation}
+ Y_1(\lambda)=d_0+(1-d_0)(1-\lambda)\eta.
+\end{equation}
+En $\lambda=1$, los clicks monofotónicos son de fondo: $Y_1=d_0$, mientras que su cota inferior es cero.
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+Magnitud & $\lambda=0$ & $\lambda=1$\\\midrule
+$10^6 Q_\mu$ (por clase) & 2458.400 & 2458.400\\
+$10^6 Q_\nu$ (por clase) & 500.160 & 113.273\\
+$100Y_1^{Z,L}$ & 2.449913 & 0\\
+$10^6 R_L$ (por ventana total) & 158.633 & 0\\\bottomrule\end{tabular}\end{center}
+\key{Interpretación}{El gain débil cae 77.35\% aunque el gain y los errores de señal permanecen fijos. La información decoy restringe los yields admisibles y la contribución de privacidad desaparece en el extremo. Esto no demuestra que Eve haya intervenido: otras causas pueden modificar las ganancias.}
+\newpage
+\section{Mezcla intercept-resend: panel (b)}
+En una medición y reenvío de un qubit en una base elegida al azar, la base equivocada se usa con probabilidad $1/2$; en ese caso el error ocurre con probabilidad $1/2$. La perturbación es $1/4$. El canal efectivo ideal es
+\begin{align}
+ \mathcal I(\rho)&=\tfrac12\sum_{b\in\{X,Z\}}\sum_{k=0}^1\Pi_{bk}\rho\Pi_{bk},\\
+ \mathcal E_f(\rho)&=(1-f)\rho+f\mathcal I(\rho).
+\end{align}
+Su error en la base coincidente es $f/4$. Sean $q=(2/3)\min[0.005(1+L/10),0.5]$ el error genuino de fibra y $p_m$ el error residual de fase calculado en la Figura 2. Componiendo flips independientes,
+\begin{align}
+ q_f&=q(1-f/4)+(1-q)f/4=q+(1-2q)f/4,\\
+ e_Z^{\rm sig}&=q_f,\qquad e_X^{\rm sig}=q_f+(1-2q_f)p_m,\\
+ T_a^{b,(m)}&=g_a e_b^{\rm sig}+\tfrac12d_0(1-g_a).
+\end{align}
+Las ganancias $Q_a=g_a+d_0(1-g_a)$ se conservan en este ensayo. Por tanto, la cota de yield no cambia con $f$ o $m$, pero los costes de privacidad y reconciliación sí cambian con $f$.
+\section{Del observable al estimador}
+Con $c=(\nu/\mu)^2$, $0<\nu<\mu$, y yields comunes por número de fotones dentro de cada base,
+\begin{align}
+Y_1^{b,L}&=\max\left\{0,\frac{e^\nu Q_\nu^b-ce^\mu Q_\mu^b-(1-c)Q_0^b}{\nu(1-\nu/\mu)}\right\},\\
+e_1^{X,U}&=\min\left\{1,\frac{e^\nu T_\nu^X-T_0^X}{\nu Y_1^{X,L}}\right\},\quad Y_1^{X,L}>0,\\
+S_m(f)&=w\left[\mu e^{-\mu}Y_1^{Z,L}(1-h_2(\min\{e_1^{X,U},1/2\}))\right.\\[-4pt]
+&\hspace{3cm}\left.-f_{\rm EC}Q_\mu^Z h_2(E_\mu^Z)\right],\\
+R_L&=\max\{0,S_m(f)\}.
+\end{align}
+Si $Y_1^{X,L}=0$, el código asigna $e_1^{X,U}=1$: privacidad nula. $E_\mu^Z=T_\mu^Z/Q_\mu^Z$, $w=0.20$ y $f_{\rm EC}=1.16$. La entropía binaria es $h_2(u)=-u\log_2u-(1-u)\log_2(1-u)$ con continuidad en los extremos. Se requiere el vínculo de estimación de fase por bases complementarias y el modelo de receptor adoptado en V11. No se infiere una garantía de seguridad nueva de estas ecuaciones por sí solas.
+\newpage
+\section{Conclusión numérica y límites}
+Para $L=49$ km, $(\mu,\nu)=(0.1,0.02)$ y $\tau_c/\tau=1$, se resuelve $S_m(f_0)=0$ (no la tasa recortada). El signo de $S_m$ cambia alrededor de cada raíz.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Control & $100 f_0$ & $100p_m$ & $10^6 R_L(f=0.25)$\\\midrule
+No DD & 22.09058 & 4.758129 & 0\\
+CPMG-4 & 29.02775 & 0.069783 & 122.017\\\bottomrule\end{tabular}\end{center}
+La región sombreada es $f\in[f_0^{(0)},f_0^{(4)})$: solo CPMG-4 da una tasa predicha positiva. La extensión es 6.93717 puntos porcentuales de peso de mezcla. No es un incremento universal de la tolerancia a Eve, ni una probabilidad de ataque medible. El rombo corresponde a $f=0.25$, no a un cruce. Las dos curvas se superponen en la meseta nula tras la segunda raíz.
+\key{Contribución al artículo}{La estimación decoy permite limitar la aportación monofotónica compatible con las estadísticas. DD reduce la componente de error local y puede conservar margen para una perturbación efectiva adicional. No convierte un canal inseguro arbitrario en seguro, no elimina información previamente adquirida por Eve y no reemplaza una prueba de seguridad.}
+\section{Observables, entradas y resultados}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Tipo & Magnitud y procedencia\\\midrule
+Entradas & $L,\eta,\mu,\nu,d_0,q,p_m$; parámetros nominales de V11. $\lambda,f$ son parámetros de los ensayos.\\
+Observables & En una implementación se registrarían ventanas $N$, detecciones $D$ y errores $M$ por intensidad y base; $Q=D/N$, $T=M/N$. Aquí se calculan probabilidades exactas.\\
+Inferencia & Cotas $Y_1^{b,L},e_1^{X,U}$ y tasa asintótica predicha. No se mide $Y_1$ directamente en una fuente coherente débil.\\\bottomrule\end{tabularx}
+\section{Reproducción y auditoría}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+Comprobación & Cantidad o máximo error\\\midrule
+Filas de curvas PNS / intercept-resend & 201 / 804\\
+Contrastes por suma de Poisson & 201\\
+Configuraciones de matrices de densidad (4 estados cada una) & 402\\
+Perfiles aleatorios comunes para comprobar las cotas & 10 000\\
+Discrepancia de probabilidad del canal & $1.11\times10^{-16}$\\
+Discrepancia de tasa (bits por ventana) & $1.73\times10^{-18}$\\\bottomrule\end{tabularx}
+No hay Monte Carlo en las curvas. La auditoría incluye 10 000 perfiles aleatorios de comprobación algebraica y dos diagnósticos binomiales opcionales, que no se usan para graficar ni certificar seguridad. Se regeneraron los tres CSV y se verificó su igualdad byte por byte con el archivo V11-Eve. Véanse \texttt{data/eve\_checks.json} y \texttt{data/reproduction.json}. Fuentes: apéndice de perfiles adversariales del manuscrito V11-Eve y código original \texttt{model.py}, \texttt{verify\_eve.py}. La guía no incorpora una revisión bibliográfica nueva.
+\end{document}
