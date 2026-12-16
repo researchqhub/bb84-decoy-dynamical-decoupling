@@ -6,15 +6,15 @@ This repository contains the nine manuscript figures, numerical inputs, source c
 
 | Figure | Description | Source directory | PDF |
 |---|---|---|---|
-| 1 | Protocol architecture | [`fig1_setup`](results/figures/fig1_setup/) | [PDF](results/figures/fig1_setup/fig1_setup.pdf) |
-| 2 | Residual memory phase error | [`fig2_phase`](results/figures/fig2_phase/) | [PDF](results/figures/fig2_phase/fig_phase.pdf) |
-| 3 | Physical-to-cryptographic transfer | [`fig3_transfer`](results/figures/fig3_transfer/) | [PDF](results/figures/fig3_transfer/fig_transfer.pdf) |
-| 4 | Signal-intensity optimization | [`fig4_source`](results/figures/fig4_source/) | [PDF](results/figures/fig4_source/fig_source.pdf) |
-| 5 | Asymptotic key-rate bound and reach | [`fig5_rate`](results/figures/fig5_rate/) | [PDF](results/figures/fig5_rate/fig_rate.pdf) |
-| 6 | Inverse phase-error budget | [`fig6_budget`](results/figures/fig6_budget/) | [PDF](results/figures/fig6_budget/fig_budget.pdf) |
-| 7 | Minimum tested pulse count | [`fig7_control`](results/figures/fig7_control/) | [PDF](results/figures/fig7_control/fig_control.pdf) |
-| 8 | Block-level statistical diagnostic | [`fig8_statistics`](results/figures/fig8_statistics/) | [PDF](results/figures/fig8_statistics/fig_statistics.pdf) |
-| 9 | Conditional adversarial stress tests | [`fig9_eve`](results/figures/fig9_eve/) | [PDF](results/figures/fig9_eve/fig_eve_tests.pdf) |
+| 1 | Protocol architecture | [`fig1_setup`](results_figures/fig1_setup/) | [PDF](results_figures/fig1_setup/fig1_setup.pdf) |
+| 2 | Residual memory phase error | [`fig2_phase`](results_figures/fig2_phase/) | [PDF](results_figures/fig2_phase/fig_phase.pdf) |
+| 3 | Physical-to-cryptographic transfer | [`fig3_transfer`](results_figures/fig3_transfer/) | [PDF](results_figures/fig3_transfer/fig_transfer.pdf) |
+| 4 | Signal-intensity optimization | [`fig4_source`](results_figures/fig4_source/) | [PDF](results_figures/fig4_source/fig_source.pdf) |
+| 5 | Asymptotic key-rate bound and reach | [`fig5_rate`](results_figures/fig5_rate/) | [PDF](results_figures/fig5_rate/fig_rate.pdf) |
+| 6 | Inverse phase-error budget | [`fig6_budget`](results_figures/fig6_budget/) | [PDF](results_figures/fig6_budget/fig_budget.pdf) |
+| 7 | Minimum tested pulse count | [`fig7_control`](results_figures/fig7_control/) | [PDF](results_figures/fig7_control/fig_control.pdf) |
+| 8 | Block-level statistical diagnostic | [`fig8_statistics`](results_figures/fig8_statistics/) | [PDF](results_figures/fig8_statistics/fig_statistics.pdf) |
+| 9 | Conditional adversarial stress tests | [`fig9_eve`](results_figures/fig9_eve/) | [PDF](results_figures/fig9_eve/fig_eve_tests.pdf) |
 
 ## Requirements and execution
 
