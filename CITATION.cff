@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this release."
+title: "Decoy-state BB84 with dynamical decoupling: Figure reproduction"
+type: software
+version: "1.0.1"
+authors:
+  - family-names: "Alvarez-Quichca"
+    given-names: "Jharold Axel"
+  - family-names: "Manayay-Cadillo"
+    given-names: "Gabriel"
+    orcid: "https://orcid.org/0009-0008-8965-732X"
+  - family-names: "Morales Orvezo"
+    given-names: "Rosario Mercedes"
+  - family-names: "Herrera Cueva"
+    given-names: "Freddy"
+repository-code: "https://github.com/researchqhub/bb84-decoy-dynamical-decoupling"
+keywords:
+  - quantum key distribution
+  - BB84
+  - dynamical decoupling
+  - quantum memory
+  - decoy states
+  - Ornstein-Uhlenbeck noise
