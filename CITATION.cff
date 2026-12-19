@@ -3,16 +3,22 @@ message: "If you use this software, please cite this release."
 title: "Decoy-state BB84 with dynamical decoupling: Figure reproduction"
 type: software
 version: "1.0.1"
+doi: "10.5281/zenodo.25405742"
+date-released: "2026-12-19"
+license: MIT
 authors:
   - family-names: "Alvarez-Quichca"
     given-names: "Jharold Axel"
+    orcid: "https://orcid.org/0009-0001-6832-6280"
   - family-names: "Manayay-Cadillo"
     given-names: "Gabriel"
     orcid: "https://orcid.org/0009-0008-8965-732X"
   - family-names: "Morales Orvezo"
     given-names: "Rosario Mercedes"
+    orcid: "https://orcid.org/0009-0008-2580-1679"
   - family-names: "Herrera Cueva"
     given-names: "Freddy"
+    orcid: "https://orcid.org/0009-0009-4793-7195"
 repository-code: "https://github.com/researchqhub/bb84-decoy-dynamical-decoupling"
 keywords:
   - quantum key distribution
