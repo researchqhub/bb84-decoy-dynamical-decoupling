@@ -42,4 +42,12 @@ Use `--all` instead of `--figure 2` to run all nine figures. Use `--compile-only
 
 Each figure is self-contained with its numerical source, plotting source and inputs. The `reference/` files are regression benchmarks and are intentionally retained even where their contents match `data/`. Numerical audit JSON files record model checks; they are not independent experimental measurements. The supplied manuscript PDFs and input data are preserved from the source repository snapshot. No earlier exploratory notebooks, reports or simulator modules are required by the retained figure scripts.
 
-AI-assisted code development and editorial support were used in portions of this work. The research team is responsible for reviewing the code, results and any disclosure required by the journal. Software licensing remains subject to confirmation by the authors.
+AI-assisted code development and editorial support were used in portions of this work. The research team is responsible for reviewing the code, results and any disclosure required by the journal.
+
+## License
+
+The source code is licensed under the [MIT License](LICENSE).
+
+Original numerical data, generated figures, and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Third-party materials remain subject to their respective licenses.
